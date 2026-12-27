@@ -505,54 +505,6 @@
     });
   });
 </script>
-  <div class="edit-bar" id="editBar">
-   <div class="edit-panel">
-    <p>Click any text on the page to change it. Your edits save automatically in this browser.</p>
-    <button id="resetText" type="button">Reset text to original</button>
-   </div>
-   <button class="edit-btn" id="editToggle" type="button">Edit content</button>
-  </div>
-  <script>
-  (function(){
-    const EDIT_SEL = 'h1,h2,h3,h4,h5,.lead,.sub,.kicker,.eyebrow,.meta span,.chip,.project .label,.project p,.project li,.tags span,.co,.role,.where,.job li,.draft,.issuer,.year,.cert h4,.skill-card h3,footer p,.copy';
-    const KEY = 'cora-portfolio-text-v1';
-    const els = [...document.querySelectorAll(EDIT_SEL)];
-    const bar = document.getElementById('editBar');
-    const toggle = document.getElementById('editToggle');
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
-    const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} };
-
-    els.forEach((el, i) => {
-      el.dataset.ed = i;
-      el.dataset.orig = el.textContent;
-      el.contentEditable = 'false';
-      if (saved[i] !== undefined && saved[i].trim() !== '') el.textContent = saved[i];
-
-      el.addEventListener('input', () => { saved[i] = el.textContent; store(); });
-      el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
-      el.addEventListener('paste', e => {
-        e.preventDefault();
-        document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
-      });
-      el.addEventListener('blur', () => {
-        if (el.textContent.trim() === '') { el.textContent = el.dataset.orig; delete saved[i]; store(); }
-      });
-    });
-
-    function setEditing(on){
-      document.body.classList.toggle('editing', on);
-      bar.classList.toggle('on', on);
-      toggle.textContent = on ? 'Done editing' : 'Edit content';
-      els.forEach(el => el.contentEditable = on ? 'true' : 'false');
-    }
-    toggle.addEventListener('click', () => setEditing(!document.body.classList.contains('editing')));
-    document.getElementById('resetText').addEventListener('click', () => {
-      els.forEach(el => { el.textContent = el.dataset.orig; });
-      saved = {}; store();
-    });
-  })();
-</script>
 <div class="lightbox" id="shotLightbox" aria-hidden="true">
   <div class="lightbox-card">
     <div class="lightbox-top">
